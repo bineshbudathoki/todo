@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:3000
+@taskId = replace-with-task-id
+@workspaceId = product-team
+
+### Health check
+GET {{baseUrl}}/health
+
+### List tasks
+GET {{baseUrl}}/api/tasks
+
+### List tasks in a workspace
+GET {{baseUrl}}/api/tasks?workspaceId={{workspaceId}}&completed=false
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Plan the week",
+  "description": "Review priorities and schedule focused work",
+  "workspaceId": "{{workspaceId}}",
+  "assignee": "alex",
+  "collaborators": ["sam", "jordan"],
+  "priority": "high",
+  "dueDate": "2026-12-20T17:00:00.000Z"
+}
+
+### Get one task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update a task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "completed": true,
+  "priority": "medium"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
